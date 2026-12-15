@@ -1,0 +1,18 @@
+{
+  "name": "totp-butler",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "setup": "node --env-file-if-exists=.env src/admin.ts setup",
+    "add": "node --env-file-if-exists=.env src/admin.ts add",
+    "mcp": "node --env-file-if-exists=.env src/server.ts",
+    "demo": "node --env-file-if-exists=.env src/demo.ts",
+    "build": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "smoke": "ONECLAW_SMOKE=1 node --env-file-if-exists=.env --test test/smoke.test.ts"
+  },
+  "dependencies": { "@1claw/sdk": "^0.63.7", "@modelcontextprotocol/sdk": "^1.20.0", "zod": "^3.25.0" },
+  "devDependencies": { "@types/node": "^22.0.0", "typescript": "^5.6.0" }
+}
